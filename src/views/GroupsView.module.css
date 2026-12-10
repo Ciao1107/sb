@@ -1,0 +1,432 @@
+.layout-toggle {
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: 48px;
+}
+
+.layout-toggle button {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--space-8) var(--space-10);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.layout-toggle button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: calc(-1 * var(--space-2));
+}
+
+.group-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: stretch;
+  min-width: 0;
+}
+
+.group-list.double-column {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Keep expanded content full width without moving or remounting its group. */
+.double-column > .group-card.expanded {
+  grid-column: 1 / -1;
+}
+
+.double-column > .group-card:not(.expanded) :global(.card) {
+  height: 100%;
+}
+
+.group-card {
+  min-width: 0;
+  container-name: proxy-group;
+  container-type: inline-size;
+}
+
+.group-card > :global(.card) {
+  min-width: 0;
+  padding: 0;
+  overflow: clip;
+  box-shadow: none;
+}
+
+.group-card :global(.card-header) {
+  gap: var(--space-12);
+  align-items: center;
+  min-width: 0;
+  padding: var(--space-14) var(--space-16);
+  margin: 0;
+  background: var(--card);
+}
+
+.group-card :global(.card-header) > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.group-card :global(.card-header) > :global(.actions) {
+  flex-shrink: 0;
+  gap: var(--space-8);
+  margin-inline-start: 0;
+}
+
+.group-card :global(.icon-button) {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.group-card.expanded :global(.card-header) {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky-header);
+  border-bottom: 1px solid var(--border);
+}
+
+.group-toggle {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  white-space: normal;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+.group-toggle:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+.group-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-8);
+  align-items: center;
+  min-width: 0;
+}
+
+.expand-indicator {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  transform: rotate(-90deg);
+  transition: transform var(--transition-fast);
+}
+
+.group-toggle[aria-expanded="true"] .expand-indicator {
+  transform: rotate(0deg);
+}
+
+.group-name {
+  min-width: 0;
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.group-type {
+  min-width: 0;
+  padding: var(--space-2) var(--space-6);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-normal);
+  color: var(--text);
+  overflow-wrap: anywhere;
+  background: var(--inset);
+  border-radius: var(--radius-sm);
+}
+
+.node-count {
+  min-width: 0;
+  max-width: 10rem;
+}
+
+.node-count > :global(.badge) {
+  max-width: 100%;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.current-selection {
+  display: flex;
+  gap: var(--space-6);
+  align-items: flex-start;
+  min-width: 0;
+  margin-top: var(--space-6);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.5;
+  white-space: normal;
+}
+
+.current-label {
+  flex-shrink: 0;
+  max-width: 50%;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.current-value {
+  min-width: 0;
+  color: var(--text);
+  text-align: start;
+  overflow-wrap: anywhere;
+  unicode-bidi: isolate;
+}
+
+.switch-hint {
+  margin: 0 0 var(--space-8);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.switch-status {
+  min-width: 0;
+  padding: var(--space-10) var(--space-16);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.switch-status:empty {
+  display: none;
+}
+
+.switch-progress {
+  display: flex;
+  gap: var(--space-6);
+  align-items: flex-start;
+}
+
+.switch-progress > :global(.spinner) {
+  flex-shrink: 0;
+}
+
+.switch-progress > span {
+  min-width: 0;
+}
+
+.group-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-10);
+  min-width: 0;
+  padding: var(--space-12) var(--space-16) var(--space-16);
+}
+
+.group-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+  min-height: 100px;
+  padding: var(--space-12);
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+  -webkit-touch-callout: none;
+}
+
+.group-item:hover,
+.group-item:active {
+  border-color: var(--border-strong);
+}
+
+.group-item:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.group-item:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.group-item.selected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.item-heading {
+  display: flex;
+  gap: var(--space-6);
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+}
+
+.item-tag {
+  display: -webkit-box;
+  flex: 1;
+  min-width: 0;
+  min-height: 2.8em;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  unicode-bidi: isolate;
+  -webkit-box-orient: vertical;
+}
+
+.group-item:focus .item-tag,
+.group-item:active .item-tag {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+
+.item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-8);
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  margin-top: auto;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.item-type {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.item-signal {
+  display: flex;
+  gap: var(--space-6);
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+.selection-mark {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 50%;
+}
+
+.selected .selection-mark {
+  background: var(--card);
+  border-color: currentcolor;
+}
+
+.delay-text {
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.delay-text.good {
+  color: var(--good);
+}
+
+.delay-text.medium {
+  color: var(--medium);
+}
+
+.delay-text.bad {
+  color: var(--bad);
+}
+
+@media (max-width: 720px) {
+  .group-list {
+    gap: var(--space-10);
+  }
+
+  .group-card :global(.card-header) {
+    gap: var(--space-8);
+    padding: var(--space-12);
+  }
+
+  .group-card :global(.card-header) > :global(.actions) {
+    gap: var(--space-4);
+  }
+
+  .group-items {
+    gap: var(--space-8);
+    padding: var(--space-10) var(--space-12) var(--space-12);
+  }
+
+  .group-item {
+    padding: var(--space-10);
+  }
+
+  .switch-status {
+    padding: var(--space-8) var(--space-12);
+  }
+}
+
+/* Fallback for browsers without container queries. */
+@media (max-width: 480px) {
+  .group-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 359px) {
+  .group-items {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The same rules work in split-screen, a tablet or a narrow desktop window. */
+@container proxy-group (max-width: 28rem) {
+  .group-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .group-card :global(.card-header) {
+    gap: var(--space-8);
+    padding: var(--space-12);
+  }
+
+  .group-card :global(.card-header) > span {
+    flex-basis: 0;
+  }
+}
+
+@container proxy-group (max-width: 18rem) {
+  .group-card :global(.card-header) {
+    flex-flow: column nowrap;
+    align-items: stretch;
+  }
+
+  .group-card :global(.card-header) > span {
+    flex: 1 1 auto;
+  }
+
+  .group-card :global(.card-header) > :global(.actions) {
+    justify-content: flex-end;
+  }
+
+  .group-items {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
